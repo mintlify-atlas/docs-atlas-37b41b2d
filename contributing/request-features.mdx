@@ -1,0 +1,57 @@
+---
+title: "How to request new engines and filter terms for RemoveAI"
+description: "Learn how to request new search engine support or additional AI exclusion terms for RemoveAI by opening a GitHub issue tagged with feature request."
+---
+
+RemoveAI is an open source project that grows through community input. If you use a search engine that isn't supported yet, or you've noticed AI content slipping through that could be caught by a new exclusion term, you can request those additions directly through GitHub Issues. The maintainer actively reviews these requests and will attempt to add missing engines and terms.
+
+## Requesting a new search engine
+
+RemoveAI currently supports Google, Bing, and DuckDuckGo. If you regularly use a different search engine and want `!ai` filtering to work there, open an issue on GitHub.
+
+<Steps>
+  <Step title="Go to the RemoveAI Issues page">
+    Navigate to [https://github.com/tildes1lly/RemoveAI/issues](https://github.com/tildes1lly/RemoveAI/issues) and click **New issue**.
+  </Step>
+  <Step title="Tag the issue as a feature request">
+    Apply the **feature request** label to your issue so it gets routed correctly.
+  </Step>
+  <Step title="Describe the search engine">
+    Include the following in your issue body:
+    - The name of the search engine
+    - Its base URL (e.g., `https://search.example.com`)
+    - The query parameter it uses for searches (e.g., `?q=` or `?query=`)
+    - A sample search URL if possible
+  </Step>
+  <Step title="Submit the issue">
+    Click **Submit new issue**. The maintainer will review it and follow up if more details are needed.
+  </Step>
+</Steps>
+
+## Requesting new exclusion terms
+
+RemoveAI appends exclusion terms — such as `-ai`, `-midjourney`, `-stable diffusion`, `-freepik`, and `-lexica` — to your query when `!ai` is detected. If you know of an AI image generator, AI art platform, or AI-specific site whose name frequently appears in unwanted results, it may be a good candidate for a new exclusion term.
+
+Good candidates include:
+
+- Names of AI image generation services (e.g., a new model or platform)
+- Branded terms closely associated with AI-generated content
+- Domain names or site names that appear repeatedly in AI-heavy results
+
+To request a new exclusion term, open an issue at [https://github.com/tildes1lly/RemoveAI/issues](https://github.com/tildes1lly/RemoveAI/issues) and include:
+
+- The term you'd like added
+- Why it should be excluded (what AI content it's associated with)
+- Any example searches where it would help
+
+<Info>
+  The maintainer reviews all feature requests and will attempt to add missing search engines and exclusion terms. Providing clear details about the engine's URL pattern or the term's relevance speeds up the process.
+</Info>
+
+<Note>
+  All feature requests should be submitted as GitHub Issues at [https://github.com/tildes1lly/RemoveAI/issues](https://github.com/tildes1lly/RemoveAI/issues). Tag your issue with **feature request** so it's easy to find.
+</Note>
+
+## License
+
+RemoveAI is free and open source software released under the [GPL-3.0 license](https://www.gnu.org/licenses/gpl-3.0.html). Contributions and feature requests are welcome from anyone.

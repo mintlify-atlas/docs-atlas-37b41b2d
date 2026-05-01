@@ -1,0 +1,59 @@
+---
+title: "How RemoveAI intercepts and rewrites search queries"
+description: "Learn how RemoveAI intercepts search requests, detects the !ai trigger, and automatically appends exclusion terms to filter out AI-generated results."
+---
+
+RemoveAI works by intercepting your search requests before they reach the search engine. When it detects the `!ai` keyword in your query, it rewrites the URL on the fly — stripping `!ai` and appending a set of exclusion terms that push AI-generated content out of your results.
+
+## How the interception works
+
+RemoveAI uses the browser's `webRequest` API to listen for outgoing requests to Google, Bing, and DuckDuckGo. The listener is registered with the `"blocking"` flag, which means Firefox holds the request open until RemoveAI either passes it through unchanged or returns a rewritten URL.
+
+When you submit a search, Firefox fires the `onBeforeRequest` event. RemoveAI's `modifySearch` function inspects the URL, reads the `q` query parameter, and checks whether your query contains `!ai`. If it doesn't, the function returns immediately and your search goes through unmodified.
+
+<Note>
+  The rewrite is applied via a `{ redirectUrl: newUrl }` return value from the listener. Firefox transparently redirects your request to the rewritten URL — you never see an intermediate page.
+</Note>
+
+## The `!ai` trigger
+
+The `!ai` token is what activates RemoveAI. You can place it anywhere in your query; RemoveAI will find and remove it before constructing the final search string.
+
+```
+cute dogs !ai
+```
+
+RemoveAI detects `!ai`, strips it, and then appends exclusion terms to what remains.
+
+## Before and after example
+
+| Stage | Query |
+|---|---|
+| You type | `cute dogs !ai` |
+| After stripping `!ai` | `cute dogs` |
+| After appending exclusions | `cute dogs -"stable diffusion" -ai -midjourney -freepik -lexica` |
+
+The final query sent to the search engine is:
+
+```
+cute dogs -"stable diffusion" -ai -midjourney -freepik -lexica
+```
+
+## The exclusion logic
+
+RemoveAI builds the exclusion list by filtering out any terms you've already added with a `-` prefix. This prevents duplicate exclusions from cluttering your query.
+
+```javascript
+const exclusions = exclusionTerms
+  .filter(term => !trimmedQuery.includes(`-${term}`))
+  .map(term => `-${term}`)
+  .join(" ");
+
+const modifiedQuery = `${trimmedQuery} ${exclusions}`.trim();
+```
+
+If your query already contains `-midjourney`, that term is skipped. Only the remaining terms are appended.
+
+## Smart deduplication
+
+If you've manually added some exclusions yourself — for example, you typed `cute dogs !ai -freepik` — RemoveAI will not add `-freepik` a second time. Each term in the exclusion list is checked against your query before being appended, so the final URL stays clean.

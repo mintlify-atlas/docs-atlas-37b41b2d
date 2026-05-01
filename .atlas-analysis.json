@@ -1,0 +1,39 @@
+{
+  "projectType": "general",
+  "projectName": "RemoveAI",
+  "projectDescription": "A Firefox browser extension that filters AI-generated content from Google, Bing, and DuckDuckGo search results using the !ai trigger keyword.",
+  "theme": "almond",
+  "primaryColor": "#7c7c7c",
+  "lightColor": "#050505",
+  "darkColor": "#cacaca",
+  "navigation": {
+    "groups": [
+      {
+        "group": "Get Started",
+        "pages": ["introduction", "installation", "quickstart"]
+      },
+      {
+        "group": "Usage & Configuration",
+        "pages": ["usage/how-it-works", "usage/supported-engines", "usage/exclusion-terms"]
+      },
+      {
+        "group": "Contributing",
+        "pages": ["contributing/request-features", "contributing/faq"]
+      }
+    ]
+  },
+  "keyFeatures": [
+    "Filters AI-generated content from search results using the !ai keyword",
+    "Supports Google, Bing, and DuckDuckGo search engines",
+    "Automatically appends exclusion terms like -ai, -midjourney, -stable diffusion to queries",
+    "Works best for filtering AI-generated images",
+    "Zero configuration required — just append !ai to any search",
+    "Open source under GPL-3.0 license"
+  ],
+  "publicApiSurface": [
+    "!ai search trigger keyword",
+    "exclusionTerms array: [\"stable diffusion\", \"ai\", \"midjourney\", \"freepik\", \"lexica\"]",
+    "modifySearch(details) — webRequest handler that intercepts and modifies search queries",
+    "browser.webRequest.onBeforeRequest listener on Google/Bing/DuckDuckGo search URLs"
+  ]
+}

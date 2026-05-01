@@ -1,0 +1,48 @@
+---
+title: "Search engines RemoveAI supports: Google, Bing, DDG"
+description: "RemoveAI works with Google, Bing, and DuckDuckGo. Learn which URL patterns are intercepted and how to request support for additional search engines."
+---
+
+RemoveAI currently supports three search engines: Google, Bing, and DuckDuckGo. The extension registers a `webRequest` listener for each engine's search URL pattern and intercepts requests before they leave your browser.
+
+<Info>
+  All three engines use the `q` URL parameter to carry the search query. RemoveAI reads and rewrites this parameter in each case.
+</Info>
+
+## Supported engines
+
+<CardGroup cols={2}>
+  <Card title="Google" icon="magnifying-glass">
+    Intercepts search requests to `www.google.com/search`.
+
+    **URL pattern:** `*://www.google.com/search*`
+  </Card>
+  <Card title="Bing" icon="globe">
+    Intercepts search requests to `www.bing.com/search`.
+
+    **URL pattern:** `*://www.bing.com/search*`
+  </Card>
+  <Card title="DuckDuckGo" icon="shield">
+    Intercepts all requests to `duckduckgo.com`.
+
+    **URL pattern:** `*://duckduckgo.com/*`
+  </Card>
+</CardGroup>
+
+## URL pattern reference
+
+The table below shows the exact patterns registered in `manifest.json` and matched by the background listener.
+
+| Engine | Matched URL pattern | Query parameter |
+|---|---|---|
+| Google | `*://www.google.com/search*` | `q` |
+| Bing | `*://www.bing.com/search*` | `q` |
+| DuckDuckGo | `*://duckduckgo.com/*` | `q` |
+
+The wildcard `*` at the start matches both `http` and `https`. The trailing `*` covers any additional query parameters or fragments in the URL.
+
+## Requesting additional engines
+
+RemoveAI only rewrites queries for the three engines listed above. If you use a different search engine and want RemoveAI to support it, open a GitHub issue and tag it with **feature request**.
+
+[Submit a feature request on GitHub](https://github.com/tildes1lly/RemoveAI/issues)

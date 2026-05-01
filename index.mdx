@@ -1,133 +1,42 @@
 ---
-title: "Introduction"
-description: "Welcome to the new home for your documentation"
-icon: 'star'
+title: "RemoveAI: Filter AI from search results"
+description: "RemoveAI is a Firefox extension that removes AI-generated content from Google, Bing, and DuckDuckGo results with a simple !ai keyword."
 ---
 
-## Setting up
+RemoveAI is a lightweight Firefox browser extension that cleans up your search results by automatically filtering out AI-generated content. Just add `!ai` to any search query and RemoveAI intercepts the request, appending exclusion terms that push AI-generated images, sites, and tools out of your results.
 
-Get your documentation site up and running in minutes.
-
-<Card
-  title="Start here"
-  icon="rocket"
-  href="/quickstart"
-  horizontal
->
-  Follow our three step quickstart guide.
-</Card>
-
-## Make it yours
-
-Design a docs site that looks great and empowers your users.
-
-<Columns cols={2}>
-  <Card
-    title="Edit locally"
-    icon="pen-to-square"
-    href="/development"
-  >
-    Edit your docs locally and preview them in real time.
+<CardGroup cols={2}>
+  <Card title="Install the extension" icon="download" href="/installation">
+    Get RemoveAI from the Firefox Add-ons store in seconds — no account required.
   </Card>
-  <Card
-    title="Customize your site"
-    icon="palette"
-    href="/essentials/settings"
-  >
-    Customize the design and colors of your site to match your brand.
+  <Card title="Quick start" icon="rocket" href="/quickstart">
+    Learn how to use the !ai trigger and start getting cleaner search results immediately.
   </Card>
-    <Card
-    title="Set up navigation"
-    icon="map"
-    href="/essentials/navigation"
-  >
-    Organize your docs to help users find what they need and succeed with your product.
+  <Card title="How it works" icon="magnifying-glass" href="/usage/how-it-works">
+    Understand how RemoveAI intercepts search queries and applies exclusion filters.
   </Card>
-  <Card
-    title="API documentation"
-    icon="terminal"
-    href="/api-reference/introduction"
-  >
-    Auto-generate API documentation from OpenAPI specifications.
+  <Card title="Supported search engines" icon="globe" href="/usage/supported-engines">
+    RemoveAI works with Google, Bing, and DuckDuckGo out of the box.
   </Card>
-</Columns>
+</CardGroup>
 
-## Create beautiful pages
+## Get up and running
 
-Everything you need to create world-class documentation.
+<Steps>
+  <Step title="Install RemoveAI">
+    Visit the [Firefox Add-ons page](https://addons.mozilla.org/en-US/firefox/addon/removeai/) and click **Add to Firefox**.
+  </Step>
+  <Step title="Run a search">
+    Go to Google, Bing, or DuckDuckGo and type your search query as normal.
+  </Step>
+  <Step title="Add the !ai trigger">
+    Append `!ai` to the end of your query — for example: `nature photography !ai`
+  </Step>
+  <Step title="Get cleaner results">
+    RemoveAI automatically rewrites your query to exclude AI-generated content from the results page.
+  </Step>
+</Steps>
 
-<Columns cols={2}>
-  <Card
-    title="Write with MDX"
-    icon="pen-fancy"
-    href="/essentials/markdown"
-  >
-    Use MDX to style your docs pages.
-  </Card>
-  <Card
-    title="Code samples"
-    icon="code"
-    href="/essentials/code"
-  >
-    Add sample code to demonstrate how to use your product.
-  </Card>
-  <Card
-    title="Images"
-    icon="image"
-    href="/essentials/images"
-  >
-    Display images and other media.
-  </Card>
-  <Card
-    title="Reusable snippets"
-    icon="recycle"
-    href="/essentials/reusable-snippets"
-  >
-    Write once and reuse across your docs.
-  </Card>
-</Columns>
-
-## Make your content agent ready
-
-Make your docs work for humans and AI agents alike.
-
-<Columns cols={2}>
-  <Card
-    title="Prompt component"
-    icon="robot"
-    href="/agent-ready/prompt"
-  >
-    Embed shareable AI prompts readers can copy or open in Cursor.
-  </Card>
-  <Card
-    title="Visibility"
-    icon="eye"
-    href="/agent-ready/visibility"
-  >
-    Show different content to humans and agents reading your docs.
-  </Card>
-  <Card
-    title="Contextual menu"
-    icon="bolt"
-    href="/agent-ready/contextual"
-  >
-    Give readers one-click access to Claude, ChatGPT, Cursor, and more.
-  </Card>
-  <Card
-    title="AI coding tools"
-    icon="wand-magic-sparkles"
-    href="/ai-tools/claude-code"
-  >
-    Set up Claude Code, Cursor, or Windsurf with Mintlify's skill.
-  </Card>
-</Columns>
-
-## Need inspiration?
-
-<Card
-  title="See complete examples"
-  icon="stars"
-  href="https://mintlify.com/customers"
->
-  Browse our showcase of exceptional documentation sites.
-</Card>
+<Note>
+  RemoveAI works best for filtering AI-generated images. AI-generated websites may not always be blocked since they can be difficult to identify by URL or query pattern alone.
+</Note>

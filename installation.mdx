@@ -1,0 +1,43 @@
+---
+title: "Install RemoveAI on Firefox or a Firefox-based browser"
+description: "Add RemoveAI to Firefox or a Firefox-based browser from the official Add-ons store. No account, no sign-in, and no configuration needed after install."
+---
+
+RemoveAI is distributed through the official Firefox Add-ons store. Installation takes a few seconds and requires no account or sign-in. Once installed, the extension is active immediately — there is no setup wizard or onboarding flow.
+
+<Info>
+  RemoveAI is a Firefox extension built on Manifest V2. It requires Firefox or a Firefox-based browser such as Librewolf or Waterfox. It does not work on Chrome, Edge, or other Chromium-based browsers.
+</Info>
+
+## Install the extension
+
+<Steps>
+  <Step title="Open the Firefox Add-ons page">
+    Navigate to the [RemoveAI listing on Firefox Add-ons](https://addons.mozilla.org/en-US/firefox/addon/removeai/) in your Firefox browser.
+  </Step>
+  <Step title="Add the extension to Firefox">
+    Click the **Add to Firefox** button on the listing page.
+  </Step>
+  <Step title="Confirm the permissions prompt">
+    Firefox will display a permissions dialog. Review the requested permissions and click **Add** to confirm.
+  </Step>
+  <Step title="Confirm the extension is active">
+    You will see a confirmation banner at the top of the browser. RemoveAI is now installed and active — no restart required.
+  </Step>
+</Steps>
+
+## Permissions
+
+RemoveAI requests the following permissions during installation:
+
+| Permission | Reason |
+|---|---|
+| `webRequest` | Allows the extension to observe outgoing search requests. |
+| `webRequestBlocking` | Allows the extension to modify requests before they are sent, which is required to rewrite query parameters. |
+| Access to `www.google.com` | Enables query rewriting on Google Search. |
+| Access to `www.bing.com` | Enables query rewriting on Bing Search. |
+| Access to `duckduckgo.com` | Enables query rewriting on DuckDuckGo. |
+
+<Note>
+  RemoveAI only activates on the three domains listed above and only when your query contains `!ai`. It does not read, store, or transmit your searches.
+</Note>

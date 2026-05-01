@@ -1,0 +1,36 @@
+---
+title: "RemoveAI overview: what it does and how to get started"
+description: "RemoveAI is a Firefox extension that hides AI-generated content from Google, Bing, and DuckDuckGo results using a simple !ai keyword trigger."
+---
+
+RemoveAI is a lightweight Firefox browser extension that removes AI-generated content from your search results. Rather than manually typing long exclusion strings, you add `!ai` to your query and RemoveAI intercepts the request before it reaches the search engine, automatically rewriting it to exclude AI-related terms from the results page.
+
+## Key features
+
+<CardGroup cols={2}>
+  <Card title="One keyword trigger" icon="bolt">
+    Append `!ai` to any search query — no settings, no configuration, no account required.
+  </Card>
+  <Card title="Three search engines" icon="magnifying-glass">
+    Works on Google, Bing, and DuckDuckGo out of the box.
+  </Card>
+  <Card title="Automatic query rewriting" icon="arrows-rotate">
+    RemoveAI rewrites your query in the background, so the URL you land on already has exclusions applied.
+  </Card>
+  <Card title="No data collection" icon="shield">
+    The extension runs entirely in your browser. Your searches are not sent to any external service.
+  </Card>
+</CardGroup>
+
+## How the trigger works
+
+When you add `!ai` anywhere in a query, RemoveAI strips the trigger and appends a set of exclusion terms — each prefixed with `-` — before the request is sent. For example, `cute dogs !ai` becomes `cute dogs -"stable diffusion" -ai -midjourney -freepik -lexica`. The rewrite happens at the browser level using Firefox's `webRequest` API, so you see clean results without any extra steps.
+
+<Note>
+  RemoveAI works best for filtering AI-generated images. It will block many AI-focused websites, but AI-generated content embedded in general-purpose sites may still appear in results because those pages cannot be reliably identified by query pattern alone.
+</Note>
+
+## Next steps
+
+- [Install the extension](/installation) from the Firefox Add-ons store.
+- [Follow the quickstart](/quickstart) to run your first filtered search.

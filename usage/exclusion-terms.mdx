@@ -1,0 +1,56 @@
+---
+title: "AI exclusion terms RemoveAI adds to filtered searches"
+description: "See the full list of terms RemoveAI adds to filtered searches, what each one targets, and how the smart deduplication system avoids repeating terms you've already written."
+---
+
+When you add `!ai` to a search query, RemoveAI appends a set of exclusion terms that tell the search engine to hide results containing those keywords. The terms are chosen to cover the most common sources of AI-generated content in search results.
+
+## The exclusion terms list
+
+The terms are defined directly in `background.js`:
+
+```javascript
+const exclusionTerms = ['"stable diffusion"', "ai", "midjourney", "freepik", "lexica"];
+```
+
+When applied to a query, each term is prefixed with `-` to form a search exclusion:
+
+| Term | What it filters out |
+|---|---|
+| `"stable diffusion"` | Results referencing Stable Diffusion AI image generation |
+| `ai` | General AI-related results and pages |
+| `midjourney` | Results from or about Midjourney AI image generation |
+| `freepik` | Freepik, a stock image site known for hosting AI-generated images |
+| `lexica` | Lexica, an AI image search engine |
+
+## How terms are appended
+
+Each term is prefixed with `-` to create a search exclusion operator. The final appended string looks like this:
+
+```
+-"stable diffusion" -ai -midjourney -freepik -lexica
+```
+
+Note that `stable diffusion` is wrapped in quotes. This ensures the search engine treats it as a phrase rather than two separate words, giving more precise filtering.
+
+## Smart deduplication
+
+RemoveAI checks your existing query before appending each term. If you've already included a term with a `-` prefix, it will not be added again.
+
+For example, if you search for `vector art !ai -freepik`, RemoveAI detects that `-freepik` is already present and skips it. Only the remaining four terms are appended:
+
+```
+vector art -"stable diffusion" -ai -midjourney -lexica
+```
+
+<Tip>
+  You can add your own exclusions alongside `!ai` — for example, `landscape photography !ai -dall-e`. RemoveAI will not duplicate any term you've already included with a `-` prefix.
+</Tip>
+
+## Requesting new exclusion terms
+
+If you know of an AI-related site or term that should be added to the default list, open a GitHub issue tagged with **feature request**.
+
+<Note>
+  Submit term requests at [github.com/tildes1lly/RemoveAI/issues](https://github.com/tildes1lly/RemoveAI/issues).
+</Note>

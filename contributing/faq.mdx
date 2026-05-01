@@ -1,0 +1,36 @@
+---
+title: "RemoveAI FAQ: browser support, filtering, and features"
+description: "Answers to common questions about how RemoveAI works, its browser support, the !ai trigger, exclusion terms, and how to request new features."
+---
+
+These are the most common questions about how RemoveAI works, what it can and can't filter, and how to get more out of it. If your question isn't covered here, you can open an issue on [GitHub](https://github.com/tildes1lly/RemoveAI/issues).
+
+<AccordionGroup>
+  <Accordion title="Does RemoveAI work on Chrome or other browsers?">
+    No. RemoveAI is built exclusively for Firefox and Firefox-based browsers. It relies on the Manifest V2 `browser.webRequest` API with blocking mode, which allows the extension to intercept and modify requests before they are sent. Chrome has moved to Manifest V3, which uses a different declarative API that is not compatible with how RemoveAI works.
+  </Accordion>
+
+  <Accordion title="Why does the !ai trigger need to be in my query?">
+    RemoveAI scans your search query for `!ai` using the pattern `/!ai\b/`. It can technically appear anywhere in your query — beginning, middle, or end — as long as it's present. Placing it at the end is conventional and keeps the readable part of your query intact, but it's not a strict requirement.
+  </Accordion>
+
+  <Accordion title="Will RemoveAI block all AI-generated websites?">
+    No. RemoveAI works by appending exclusion terms like `-ai -midjourney -"stable diffusion" -freepik -lexica` to your search query. This filters out results that contain those terms in their content or metadata. AI-generated websites that don't mention any of the excluded terms in their content or URLs may still appear in results. The extension is most reliable for filtering AI-generated images.
+  </Accordion>
+
+  <Accordion title="Why does my search still show some AI results?">
+    RemoveAI is most effective at filtering AI-generated images from sites like Midjourney, Stable Diffusion, Freepik, and Lexica. Websites that are AI-generated but don't mention the excluded terms anywhere in their content won't be caught by the filter. This is a known limitation of the term-exclusion approach.
+  </Accordion>
+
+  <Accordion title="What if I already have an exclusion term in my query?">
+    RemoveAI handles duplicates automatically. Before appending each exclusion term, it checks whether `-term` is already present in your query. If it is, that term is skipped. Only terms that aren't already in your query get appended, so you won't end up with repeated exclusions.
+  </Accordion>
+
+  <Accordion title="How do I request a new search engine or exclusion term?">
+    Open a GitHub issue at [https://github.com/tildes1lly/RemoveAI/issues](https://github.com/tildes1lly/RemoveAI/issues) and tag it with **feature request**. For a search engine, include its name, base URL, and the query parameter it uses. For an exclusion term, include the term and an explanation of what AI content it's associated with.
+  </Accordion>
+
+  <Accordion title="Is RemoveAI free?">
+    Yes. RemoveAI is free and open source under the [GPL-3.0 license](https://www.gnu.org/licenses/gpl-3.0.html). You can view, modify, and distribute the source code at [https://github.com/tildes1lly/RemoveAI](https://github.com/tildes1lly/RemoveAI).
+  </Accordion>
+</AccordionGroup>
